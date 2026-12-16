@@ -3,7 +3,7 @@ import { SectionTitle } from "@/components/site/PageHero";
 import { useContent } from "@/lib/content";
 import { BookOpen, HeartHandshake, MessageCircle, Moon, Star } from "lucide-react";
 import { messages, whatsappLink } from "@/lib/messages";
-import { LOGO_IMAGE, RELATED_SITE, SHARE_IMAGE, SITE_NAME, SITE_SHORT_NAME, absoluteUrl, developerSchema, founderSchema, relatedSiteSchema, schemaIds, shareImageMeta } from "@/lib/site";
+import { LOGO_IMAGE, RELATED_SITE, SHARE_IMAGE, SITE_NAME, SITE_SHORT_NAME, absoluteUrl, developerSchema, founderSchema, schemaIds, shareImageMeta } from "@/lib/site";
 import { defaults } from "@/components/site/data";
 
 export const Route = createFileRoute("/")({
@@ -28,9 +28,9 @@ export const Route = createFileRoute("/")({
         // WebSite tells Google which name to show for the site in search results instead of the address.
         { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, alternateName: [SITE_SHORT_NAME, "Lover of Deen Institution"], url: home, publisher: { "@id": schemaIds.organization }, creator: { "@id": schemaIds.developer } }) },
         { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "EducationalOrganization", "@id": schemaIds.organization, founder: founderSchema(), name: SITE_NAME, alternateName: SITE_SHORT_NAME, url: home, logo: absoluteUrl(LOGO_IMAGE), image: absoluteUrl(SHARE_IMAGE), description, email: defaults.settings.email, telephone: defaults.settings.phone, slogan: defaults.settings.tagline }) },
-        // Who built the site, and the related site, for search engines only; neither is shown on the page.
+        // Who built the site, for search engines only; not shown on the page. Only one WebSite block may sit on the
+        // home page, or Google can't tell which name to show; the related site is named only through relatedLink.
         { type: "application/ld+json", children: JSON.stringify(developerSchema()) },
-        { type: "application/ld+json", children: JSON.stringify(relatedSiteSchema()) },
         { type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", "@id": `${home}#webpage`, url: home, name: SITE_NAME, about: { "@id": schemaIds.organization }, relatedLink: RELATED_SITE.url }) },
       ],
     };

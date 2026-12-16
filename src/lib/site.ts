@@ -35,11 +35,6 @@ export function founderSchema() {
   return { "@type": "Person", name: FOUNDER.name, jobTitle: FOUNDER.jobTitle, worksFor: { "@id": ORG_ID } };
 }
 
-/** schema.org description of the developer's other site, credited to the same company. */
-export function relatedSiteSchema() {
-  return { "@context": "https://schema.org", "@type": "WebSite", name: RELATED_SITE.name, url: RELATED_SITE.url, creator: { "@id": DEVELOPER_ORG_ID } };
-}
-
 /** schema.org description of the company and person who built the site. */
 export function developerSchema() {
   return {
